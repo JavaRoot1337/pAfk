@@ -1,0 +1,1 @@
+reload afk zones on target world load

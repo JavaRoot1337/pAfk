@@ -1,0 +1,8 @@
+diff --git a/gradle.properties b/gradle.properties
+index d0357b8..abb1c27 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -1,2 +1,2 @@
+-pluginVersion=1.0.0
++pluginVersion=1.0.1
+ org.gradle.configuration-cache=true

@@ -1,0 +1,1 @@
+normalize reward commands before dispatch
