@@ -3,7 +3,7 @@ package ru.javaroot.pafk.plat.sched;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.RejectedExecutionException;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.plugin.Plugin;
@@ -17,43 +17,62 @@ public final class Exec {
     }
 
     public void runAsync(Runnable task) {
-        Bukkit.getAsyncScheduler().runNow(plug, st -> task.run());
+        if (!plug.isEnabled()) {
+            return;
+        }
+        try {
+            Bukkit.getAsyncScheduler().runNow(plug, st -> task.run());
+        } catch (RejectedExecutionException | IllegalStateException ignored) {
+        }
     }
 
     public void executeGlobal(Runnable task) {
-        Bukkit.getGlobalRegionScheduler().execute(plug, task);
+        if (!plug.isEnabled()) {
+            return;
+        }
+        try {
+            Bukkit.getGlobalRegionScheduler().execute(plug, task);
+        } catch (RejectedExecutionException | IllegalStateException ignored) {
+        }
     }
 
     public void runAtEntity(Entity ent, Runnable task) {
-        ent.getScheduler().run(plug, st -> task.run(), null);
+        runAtEntity(ent, task, null);
     }
 
     public void runAtEntity(Entity ent, Runnable task, Runnable retired) {
-        ent.getScheduler().run(plug, st -> task.run(), retired);
+        if (!plug.isEnabled()) {
+            if (retired != null) {
+                retired.run();
+            }
+            return;
+        }
+        try {
+            if (ent.getScheduler().run(plug, st -> task.run(), retired) == null && retired != null) {
+                retired.run();
+            }
+        } catch (RejectedExecutionException | IllegalStateException ex) {
+            if (retired != null) {
+                retired.run();
+            }
+        }
     }
 
     public ScheduledTask runGlobalTimer(Runnable task, long delayTicks, long periodTicks) {
+        if (!plug.isEnabled()) {
+            return null;
+        }
         long safeDelay = Math.max(1L, delayTicks);
         long safePeriod = Math.max(1L, periodTicks);
         ScheduledTask st = Bukkit.getGlobalRegionScheduler().runAtFixedRate(
                 plug,
-                ignored -> task.run(),
+                ignored -> {
+                    if (plug.isEnabled()) {
+                        task.run();
+                    }
+                },
                 safeDelay,
                 safePeriod
-        );
-        timers.add(st);
-        return st;
-    }
-
-    public ScheduledTask runAsyncTimer(Runnable task, long delaySec, long periodSec) {
-        long safeDelay = Math.max(1L, delaySec);
-        long safePeriod = Math.max(1L, periodSec);
-        ScheduledTask st = Bukkit.getAsyncScheduler().runAtFixedRate(
-                plug,
-                ignored -> task.run(),
-                safeDelay,
-                safePeriod,
-                TimeUnit.SECONDS
         );
         timers.add(st);
         return st;
