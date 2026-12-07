@@ -22,7 +22,10 @@ public final class RewardSvc {
     }
 
     public void giveReward(Player p, boolean premium, Cfg cfg) {
-        String cmd = substitutePlayer(commandFor(premium, isWeekendNow(), cfg), p.getName());
+        String cmd = prepareCommand(commandFor(premium, isWeekendNow(), cfg), p.getName());
+        if (cmd.isEmpty()) {
+            return;
+        }
         cmdSink.accept(cmd);
         if (cfg.soundEnabled()) {
             p.playSound(cfg.rewardSound());
@@ -56,5 +59,17 @@ public final class RewardSvc {
 
     public static String substitutePlayer(String cmd, String name) {
         return cmd.replace(PLAYER_PLACEHOLDER, name);
+    }
+
+    public static String prepareCommand(String rawCmd, String name) {
+        if (rawCmd == null || rawCmd.isBlank()) {
+            return "";
+        }
+        String prepared = substitutePlayer(rawCmd.trim(), name);
+        int slashIdx = 0;
+        while (slashIdx < prepared.length() && prepared.charAt(slashIdx) == '/') {
+            slashIdx++;
+        }
+        return prepared.substring(slashIdx).trim();
     }
 }
