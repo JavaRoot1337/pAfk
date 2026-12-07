@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.12") {
         exclude(group = "org.bukkit", module = "bukkit")
     }
@@ -27,9 +27,20 @@ dependencies {
         exclude(group = "org.bukkit", module = "bukkit")
     }
 
-    testImplementation("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    testImplementation("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+val modernPaperApi = configurations.create("modernPaperApi")
+dependencies {
+    modernPaperApi("io.papermc.paper:paper-api:26.2.build.121-stable")
+    modernPaperApi("com.sk89q.worldguard:worldguard-bukkit:7.0.12") {
+        exclude(group = "org.bukkit", module = "bukkit")
+    }
+    modernPaperApi("com.sk89q.worldedit:worldedit-bukkit:7.3.9") {
+        exclude(group = "org.bukkit", module = "bukkit")
+    }
 }
 
 configurations.configureEach {
@@ -46,6 +57,20 @@ tasks {
     compileJava {
         options.encoding = "UTF-8"
         options.release.set(targetJava)
+    }
+
+    register<JavaCompile>("compileModernJava") {
+        description = "Compiles sources against Paper 26.x API."
+        group = "verification"
+        source = sourceSets.main.get().allJava
+        classpath = modernPaperApi
+        destinationDirectory.set(layout.buildDirectory.dir("classes/java/modern"))
+        options.encoding = "UTF-8"
+        options.release.set(targetJava)
+    }
+
+    check {
+        dependsOn("compileModernJava")
     }
 
     compileTestJava {
