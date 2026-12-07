@@ -1,13 +1,13 @@
 # pAfk
 
-АФК-зоны на базе WorldGuard с BossBar-таймером и наградами по будням/выходным для Paper и Folia `1.21–26.4`.
+АФК-зоны на базе WorldGuard с BossBar-таймером и наградами по будням/выходным для Paper и Folia `1.21-26.4`.
 
 ## Совместимость
 
 | Параметр | Значение |
 | --- | --- |
 | Ядро | Paper, Folia (`folia-supported: true`) |
-| Minecraft | `1.21 – 26.4` |
+| Minecraft | `1.21 - 26.4` |
 | Java | `21+` |
 | Обязательно | `WorldGuard` |
 
@@ -17,7 +17,7 @@
 .\gradlew.bat build
 ```
 
-Итоговый JAR: `build/libs/pAfk-1.0.0.jar`.
+Итоговый JAR: `build/libs/pAfk-1.0.1.jar`.
 
 ## Команды
 
@@ -38,9 +38,9 @@
 
 `plugins/pAfk/config.yml`:
 
-- `settings` — `world-name`, `region-name`, `premium-region-name`, `reward-interval-sec`, команды наград для будней и выходных (`%player%`)
-- `bossbar` — цвета, `overlay`, заголовки и формат `%time%` (`%m%`, `%mm%`, `%s%`, `%ss%`)
-- `messages` — заголовки зон, сообщения перезагрузки и отказа доступа
-- `sound` — звук выдачи награды (`enabled`, `name`, `volume`, `pitch`)
+- `settings` - `world-name`, `region-name`, `premium-region-name`, `reward-interval-sec`, команды наград для будней и выходных (`%player%`)
+- `bossbar` - цвета, `overlay`, заголовки и формат `%time%` (`%m%`, `%mm%`, `%s%`, `%ss%`)
+- `messages` - заголовки зон, сообщения перезагрузки и отказа доступа
+- `sound` - звук выдачи награды (`enabled`, `name`, `volume`, `pitch`)
 
-[English documentation](README.md)
+[История изменений](CHANGELOG.md) · [English documentation](README.md)
