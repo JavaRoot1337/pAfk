@@ -42,7 +42,7 @@ public final class WgHook {
             ZoneBox.ShapeCheck extra = region instanceof ProtectedCuboidRegion ? null : region::contains;
             return new ZoneBox(world.getUID(), min.x(), min.y(), min.z(), max.x(), max.y(), max.z(), extra);
         } catch (RuntimeException ex) {
-            log.log(Level.SEVERE, "Failed to resolve WorldGuard region: " + regionName, ex);
+            log.log(Level.SEVERE, "Не удалось получить регион WorldGuard: " + regionName, ex);
             return null;
         }
     }
