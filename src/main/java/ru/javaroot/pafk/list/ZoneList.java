@@ -14,6 +14,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.world.WorldLoadEvent;
 import org.bukkit.util.Vector;
 import ru.javaroot.pafk.cfg.Cfg;
 import ru.javaroot.pafk.cfg.CfgLoad;
@@ -101,6 +102,13 @@ public final class ZoneList implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onWorldChange(PlayerChangedWorldEvent e) {
         sessions.removePlayer(e.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onWorldLoad(WorldLoadEvent e) {
+        if (e.getWorld().getName().equalsIgnoreCase(cfgLoad.cfg().worldName())) {
+            zones.reload();
+        }
     }
 
     private void applyZone(Player p, ZoneType zone, Cfg cfg) {
