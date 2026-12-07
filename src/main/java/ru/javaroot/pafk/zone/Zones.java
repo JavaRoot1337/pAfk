@@ -27,7 +27,7 @@ public final class Zones {
         World world = Bukkit.getWorld(worldName);
 
         if (world == null) {
-            log.log(Level.WARNING, "Configured AFK world not found: " + worldName);
+            log.log(Level.WARNING, "Настроенный мир АФК-зон не найден: " + worldName);
             active = new ZoneSet(worldName, null, null, null, false, 0, 0, 0, 0);
             return;
         }
@@ -61,10 +61,10 @@ public final class Zones {
         }
 
         if (normal == null) {
-            log.log(Level.WARNING, "Normal AFK region not found: " + cfg.regionNormal() + " in world: " + worldName);
+            log.log(Level.WARNING, "Обычный АФК-регион не найден: " + cfg.regionNormal() + " в мире: " + worldName);
         }
         if (premium == null) {
-            log.log(Level.WARNING, "Premium AFK region not found: " + cfg.regionPremium() + " in world: " + worldName);
+            log.log(Level.WARNING, "Премиум АФК-регион не найден: " + cfg.regionPremium() + " в мире: " + worldName);
         }
 
         active = new ZoneSet(worldName, world.getUID(), normal, premium, hasRegions, broadMinX, broadMaxX, broadMinZ, broadMaxZ);
