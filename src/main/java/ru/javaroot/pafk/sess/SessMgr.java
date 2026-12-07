@@ -123,7 +123,7 @@ public final class SessMgr {
         long intervalMs = cfg.rewardIntervalSec() * 1000L;
         long remaining = Math.max(0L, intervalMs - elapsedMs);
         float progress = Math.max(0.0f, Math.min(1.0f, remaining / (float) intervalMs));
-        int remainingSec = (int) Math.min(cfg.rewardIntervalSec(), remaining / 1000L);
+        int remainingSec = (int) Math.min(cfg.rewardIntervalSec(), (remaining + 999L) / 1000L);
         int step = (int) Math.min(Hud.PROGRESS_STEPS, (elapsedMs * Hud.PROGRESS_STEPS) / intervalMs);
 
         BossBar bar = s.bar();
